@@ -1,0 +1,19 @@
+{
+    "project_id": "dbgroup",
+    "bucket_name": "cserv-1",
+    "lru_length": 1750,
+    "coor_ip": "10.182.0.13",
+    "coor_pport": 10000,
+    "pref_sleep": 20,
+    "cserv_ips": [
+        "10.168.15.193",
+        "10.168.15.199",
+        "10.168.15.194",
+        "10.168.15.201",
+        "10.168.15.196",
+        "10.168.15.200"
+    ],
+    "log_file": "cserv.log",
+    "log_mode": "w",
+    "debug": false
+}

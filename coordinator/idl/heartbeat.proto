@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+option go_package = "github.com/JiaYuan-bot/coordinator/idl";
+
+service HeartbeatService {
+  rpc heartbeat(HeartbeatReq) returns (HeartbeatReply);
+}
+
+message HeartbeatReq {
+  string node_ip = 1;
+  int32 node_port = 2;
+  int32 load = 3;
+}
+
+message HeartbeatReply {
+  int32 errno = 1;
+  string error = 2;
+}

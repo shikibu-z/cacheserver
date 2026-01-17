@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+option go_package = "github.com/shikibu-z/cserv-go/idl";
+
+service CacheService {
+    rpc DoGet (CacheRequest) returns (stream CacheResponse) {}
+}
+
+message CacheRequest {
+    string cid = 1;
+}
+
+message CacheResponse {
+    bytes cache = 1;
+}

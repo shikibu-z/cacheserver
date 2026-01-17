@@ -1,0 +1,39 @@
+syntax = "proto3";
+
+option go_package = "github.com/JiaYuan-bot/CacheDB/idl";
+
+service RouterService{
+    rpc FetchSubQuery(Node) returns (SubQuery);
+    rpc SubmitSubQuery(SubQueryExecDetails) returns (Reply);
+}
+
+message SubQuery{
+    int64 query_id = 1;
+    int64 sub_query_id = 2;
+    string op  = 3;
+    int64 data_id  = 4;
+}
+
+message SubQueryExecDetails{
+    int64 query_id = 1;
+    int64 sub_query_id = 2;
+    string op  = 3;
+    int64 data_id  = 4;
+
+    int64 execute_time = 5;
+    repeated int64 output = 6;
+
+    int32 errno = 7;
+    string error = 8;
+}
+
+message Node{
+   string node_ip = 1;
+   int32 node_port = 2;
+   int32 load = 3;
+} 
+
+message Reply {
+  int32 errno = 1;
+  string error = 2;
+}
